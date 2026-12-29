@@ -1,13 +1,17 @@
 {
   "name": "yt-vim-keybinds",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "private": true,
   "description": "Vim-style keyboard shortcuts for YouTube as a userscript and WebExtension.",
   "type": "module",
   "packageManager": "pnpm@10.33.2",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node test/smoke.mjs",
     "install:safari-userscripts": "node scripts/build.mjs && cp dist/youtube.user.js \"$HOME/Library/Containers/com.userscripts.macos.Userscripts-Extension/Data/Documents/scripts/youtube.user.js\"",
     "package:extension": "node scripts/build.mjs && rm -f dist/yt-vim-keybinds-extension.zip && cd extension && zip -qr ../dist/yt-vim-keybinds-extension.zip ."
+  },
+  "devDependencies": {
+    "puppeteer-core": "23.11.1"
   }
 }
